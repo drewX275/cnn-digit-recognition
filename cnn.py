@@ -19,7 +19,7 @@ def load_digit_images_from_folder(folder_path, image_size=(32, 32)):
     y = []
     for filename in os.listdir(folder_path):
         # Getting the label of the image (it's the first number in the filename)
-        label = int(filename.split('_'))
+        label = int(filename.split('_')[0])
 
         # Converting images to grayscale and resizing them to 32x32
         img = Image.open(os.path.join(folder_path, filename)).convert('L').resize(image_size)
@@ -39,8 +39,8 @@ X_train, Y_train = load_digit_images_from_folder(train_path)
 X_test, Y_test = load_digit_images_from_folder(test_path)
 
 # Normalizing the data: convert pixel values from range [0, 255] to [0, 1]. Hint: divide them by 255
-X_train /= 255.0
-X_test /= 255.0
+X_train = X_train / 255.0
+X_test = X_test / 255.0
 
 # Reshaping the input images to include the channel dimension: (num_images, height, width, channels)
 
