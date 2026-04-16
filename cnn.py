@@ -82,4 +82,4 @@ model.fit(X_train, Y_train, batch_size=32, epochs=10, validation_data=(X_test, Y
 loss, acc = model.evaluate(X_test, Y_test)
 
 # Printing the test accuracy
-print(f"Test accuracy: {acc:.4f}")
+print(f"Test accuracy: {acc * 100:.2f}%")
