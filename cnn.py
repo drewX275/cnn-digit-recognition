@@ -53,27 +53,26 @@ model = models.Sequential([
 
     # Add a convolutional layer with 32 filters of size 3x3, relu activation, and input shape 32x32x1
     # Use layers.[add a layer here],
-    # --> add your Python code here
+    layers.Conv2D(32, (3, 3), activation='relu', input_shape=(32, 32, 1)),
 
     # Add a max pooling layer with pool size 2x2
     # Use layers.[add a layer here],
-    # --> add your Python code here
+    layers.MaxPooling2D((2, 2)),
 
     # Add a flatten layer to convert the feature maps into a 1D vector
     # Use layers.[add a layer here],
-    # --> add your Python code here
+    layers.Flatten(),
 
     # Add a dense (fully connected) layer with 64 neurons and relu activation
     # Use layers.[add a layer here],
-    # --> add your Python code here
+    layers.Dense(64, activation='relu'),
 
     # Add the output layer with 10 neurons (digits 0–9) and softmax activation
     # Use layers.[add a layer here]
-    # --> add your Python code here
+    layers.Dense(10, activation='softmax')
 ])
 
 # Compiling the model using optimizer = sgd, loss = sparse_categorical_crossentropy, and metric = accuracy
-# --> add your Python code here
 model.compile(optimizer=?, loss=?, metrics=[?])
 
 # Fitting the model with batch_size=32 and epochs=10
