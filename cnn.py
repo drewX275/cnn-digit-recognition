@@ -35,19 +35,18 @@ test_path = os.path.join("images", "test")
 
 # Loading the raw images using the provided function. Hint: Use the provided load_digit_images_from_folder function that outputs X_train, Y_train for train_path and
 # as X_test, Y_test for test_path
-# --> add your Python code here
 X_train, Y_train = load_digit_images_from_folder(train_path)
 X_test, Y_test = load_digit_images_from_folder(test_path)
 
 # Normalizing the data: convert pixel values from range [0, 255] to [0, 1]. Hint: divide them by 255
-# --> add your Python code here
-X_train = ?
-X_test = ?
+X_train /= 255.0
+X_test /= 255.0
 
 # Reshaping the input images to include the channel dimension: (num_images, height, width, channels)
-# --> add your Python code here
-X_train = X_train.reshape(?)
-X_test = X_test.reshape(?)
+
+# -1 = # of inferred images from array length & 1 = # of channels (grayscale)
+X_train = X_train.reshape(-1, 32, 32, 1)
+X_test = X_test.reshape(-1, 32, 32, 1)
 
 # Building a CNN model
 model = models.Sequential([
