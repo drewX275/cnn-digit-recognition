@@ -3,7 +3,7 @@
 # FILENAME: cnn.py
 # SPECIFICATION: A Convolutional Neural Network (CNN) for classifying handwritten digit images from the MNIST dataset.
 # FOR: CS 4210 - Assignment #4
-# TIME SPENT: how long it took you to complete the assignment
+# TIME SPENT: 4.5 hours
 #-------------------------------------------------------------------------
 
 # Importing Python libraries
