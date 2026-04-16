@@ -73,14 +73,13 @@ model = models.Sequential([
 ])
 
 # Compiling the model using optimizer = sgd, loss = sparse_categorical_crossentropy, and metric = accuracy
-model.compile(optimizer=?, loss=?, metrics=[?])
+model.compile(optimizer='sgd', loss='sparse_categorical_crossentropy', metrics=['accuracy'])
 
 # Fitting the model with batch_size=32 and epochs=10
-# --> add your Python code here
-model.fit(X_train, Y_train, batch_size=?, epochs=?, validation_data=(X_test, Y_test))
+model.fit(X_train, Y_train, batch_size=32, epochs=10, validation_data=(X_test, Y_test))
 
 # Evaluating the model on the test set
 loss, acc = model.evaluate(X_test, Y_test)
 
 # Printing the test accuracy
-# --> add your Python code here
+print(f"Test accuracy: {acc:.4f}")
