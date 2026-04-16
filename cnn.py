@@ -1,7 +1,7 @@
 #-------------------------------------------------------------------------
-# AUTHOR: your name
-# FILENAME: title of the source file
-# SPECIFICATION: description of the program
+# AUTHOR: Andrew Mazmanian
+# FILENAME: cnn.py
+# SPECIFICATION: A Convolutional Neural Network (CNN) for classifying handwritten digit images from the MNIST dataset.
 # FOR: CS 4210 - Assignment #4
 # TIME SPENT: how long it took you to complete the assignment
 #-------------------------------------------------------------------------
@@ -19,8 +19,7 @@ def load_digit_images_from_folder(folder_path, image_size=(32, 32)):
     y = []
     for filename in os.listdir(folder_path):
         # Getting the label of the image (it's the first number in the filename)
-        # --> add your Python code here.
-        label = ?
+        label = int(filename.split('_'))
 
         # Converting images to grayscale and resizing them to 32x32
         img = Image.open(os.path.join(folder_path, filename)).convert('L').resize(image_size)
@@ -37,8 +36,8 @@ test_path = os.path.join("images", "test")
 # Loading the raw images using the provided function. Hint: Use the provided load_digit_images_from_folder function that outputs X_train, Y_train for train_path and
 # as X_test, Y_test for test_path
 # --> add your Python code here
-X_train, Y_train = ?
-X_test, Y_test = ?
+X_train, Y_train = load_digit_images_from_folder(train_path)
+X_test, Y_test = load_digit_images_from_folder(test_path)
 
 # Normalizing the data: convert pixel values from range [0, 255] to [0, 1]. Hint: divide them by 255
 # --> add your Python code here
